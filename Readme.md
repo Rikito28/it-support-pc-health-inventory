@@ -90,11 +90,7 @@ it-support-pc-health-inventory/
 
 ## 🖼️ Pratinjau Hasil
 
-*(Tambahkan tangkapan layar eksekusi terminal dan tampilan laporan HTML Anda di bagian ini setelah tahap pengembangan skrip selesai)*
-
-```text
 ![Pratinjau Laporan Inventaris HTML](assets/dashboard-preview.png)
-```
 
 ## 🚀 Pengembangan Selanjutnya (*Roadmap*)
 
