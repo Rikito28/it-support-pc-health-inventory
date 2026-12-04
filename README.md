@@ -79,7 +79,7 @@ Setiap kali skrip dijalankan, sistem akan merekam parameter berikut ke dalam lap
 #### Opsi 2: Eksekusi Manual melalui Terminal PowerShell
 1. Unduh atau *clone* repositori ini ke perangkat target:
    ```bash
-   git clone https://github.com/username-anda/1-click-pc-health-inventory.git
+   git clone https://github.com/Rikito28/it-support-pc-health-inventory.git
    ```
 2. Buka **PowerShell** sebagai **Administrator**.
 3. Arahkan direktori ke folder proyek:
