@@ -440,7 +440,7 @@ function Invoke-SafeSystemCleanup {
         FreedBytes        = $totalFreedBytes
         FreedMB           = $totalFreedMB
         ProtectedFolders  = 'Documents, Desktop, Downloads, Pictures (Tidak Tersentuh)'
-        LocationBreakdown = @($locationSummaries)
+        LocationBreakdown = $locationSummaries.ToArray()
     }
 }
 
@@ -908,8 +908,8 @@ function Get-SystemHealthAssessment {
                  elseif ($Inventory.DriveC_FreePercent -lt 20) { 'warning' }
                  else { 'healthy' }
     $diskLabel = switch ($diskLevel) {
-        'critical' { 'Kritis (<10% Bebas)' }
-        'warning'  { 'Perlu Perhatian (<20% Bebas)' }
+        'critical' { 'Kritis' }
+        'warning'  { 'Perlu Perhatian' }
         default    { 'Sehat' }
     }
 
@@ -918,7 +918,7 @@ function Get-SystemHealthAssessment {
                 elseif ($Inventory.RAMFreePercent -lt 20) { 'warning' }
                 else { 'healthy' }
     $ramLabel = switch ($ramLevel) {
-        'critical' { 'Beban Memori Tinggi' }
+        'critical' { 'Memori Tinggi' }
         'warning'  { 'Moderat' }
         default    { 'Optimal' }
     }
@@ -928,8 +928,8 @@ function Get-SystemHealthAssessment {
                    elseif ($Inventory.SystemUptimeDays -ge 7) { 'warning' }
                    else { 'healthy' }
     $uptimeLabel = switch ($uptimeLevel) {
-        'critical' { 'Perlu Restart (>14 Hari)' }
-        'warning'  { 'Disarankan Restart (>=7 Hari)' }
+        'critical' { 'Perlu Restart' }
+        'warning'  { 'Perlu Restart' }
         default    { 'Optimal' }
     }
 
@@ -1038,7 +1038,10 @@ function Export-InventoryCsv {
         OverallHealthStatus       = $Health.OverallLabel
     }
 
-    $csvRecord | Export-Csv -LiteralPath $csvPath -NoTypeInformation -Encoding UTF8 -Force
+    # Tambahkan direktif sep=, di baris pertama tanpa UTF-8 BOM agar Microsoft Excel
+    # otomatis memetakan setiap kolom ke sel terpisah pada seluruh pengaturan regional Windows.
+    $csvLines = @('sep=,') + @($csvRecord | ConvertTo-Csv -NoTypeInformation)
+    [System.IO.File]::WriteAllLines($csvPath, $csvLines, (New-Object System.Text.UTF8Encoding($false)))
     Write-AuditLog -Stage 'TAHAP-5' -Level 'SUCCESS' -Message "Laporan CSV berhasil diekspor: $csvPath"
     return $csvPath
 }
@@ -1220,12 +1223,15 @@ function Export-HealthHtmlReport {
         flex-direction: column;
         justify-content: space-between;
         gap: 10px;
+        min-width: 0;
+        overflow: hidden;
     }
 
     .kpi-top {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
-        align-items: center;
+        align-items: flex-start;
         gap: 8px;
     }
 
@@ -1235,6 +1241,8 @@ function Export-HealthHtmlReport {
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: var(--text-muted);
+        min-width: 0;
+        flex: 1 1 auto;
     }
 
     .kpi-value {
@@ -1273,7 +1281,10 @@ function Export-HealthHtmlReport {
         border-radius: 999px;
         font-size: 0.74rem;
         font-weight: 700;
-        white-space: nowrap;
+        line-height: 1.25;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
     }
 
     .badge-healthy  { background-color: var(--healthy-bg);  color: var(--healthy-fg); }

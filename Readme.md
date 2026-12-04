@@ -93,7 +93,7 @@ it-support-pc-health-inventory/
 *(Tambahkan tangkapan layar eksekusi terminal dan tampilan laporan HTML Anda di bagian ini setelah tahap pengembangan skrip selesai)*
 
 ```text
-[ Tempatkan tangkapan layar laporan HTML Anda di sini: assets/preview-dashboard.png ]
+![Pratinjau Laporan Inventaris HTML](assets/dashboard-preview.png)
 ```
 
 ## 🚀 Pengembangan Selanjutnya (*Roadmap*)

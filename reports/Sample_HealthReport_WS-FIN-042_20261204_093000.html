@@ -107,12 +107,15 @@
         flex-direction: column;
         justify-content: space-between;
         gap: 10px;
+        min-width: 0;
+        overflow: hidden;
     }
 
     .kpi-top {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
-        align-items: center;
+        align-items: flex-start;
         gap: 8px;
     }
 
@@ -122,6 +125,8 @@
         text-transform: uppercase;
         letter-spacing: 0.04em;
         color: var(--text-muted);
+        min-width: 0;
+        flex: 1 1 auto;
     }
 
     .kpi-value {
@@ -160,7 +165,10 @@
         border-radius: 999px;
         font-size: 0.74rem;
         font-weight: 700;
-        white-space: nowrap;
+        line-height: 1.25;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
     }
 
     .badge-healthy  { background-color: var(--healthy-bg);  color: var(--healthy-fg); }
