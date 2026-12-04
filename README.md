@@ -70,7 +70,7 @@ Setiap kali skrip dijalankan, sistem akan merekam parameter berikut ke dalam lap
 #### Opsi 1: Klik Ganda Peluncur Otomatis (`Run-PCHealthInventory.bat`)
 1. Unduh atau *clone* repositori ini ke perangkat target:
    ```bash
-   git clone https://github.com/username-anda/1-click-pc-health-inventory.git
+   git clone https://github.com/Rikito28/it-support-pc-health-inventory.git
    ```
 2. Buka folder proyek, lalu **klik ganda** berkas `Run-PCHealthInventory.bat`.
 3. Setujui permintaan hak akses **Administrator (UAC)** apabila muncul. Skrip akan otomatis menyesuaikan direktori kerja ke folder proyek dan menjalankan `scripts\Invoke-PCHealthInventory.ps1`.
